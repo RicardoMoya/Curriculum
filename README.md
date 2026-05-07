@@ -2,7 +2,7 @@
 
 Este repositorio contiene mi CV en formato web, publicado como una GitHub Page.
 
-Visita [https://ricardomoya.github.io/curriculum/](https://ricardomoya.github.io/curriculum/) para ver el CV online.
+Visita [https://ricardomoya.github.io/Curriculum/](https://ricardomoya.github.io/Curriculum/) para ver el CV online.
 
 ---
 
