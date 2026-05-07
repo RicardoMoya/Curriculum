@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricardo Moya | Curriculum Vitae</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ===== Global link style ===== */
+    a {
+      color: inherit !important;
+      font-style: italic !important;
+      text-decoration: none !important;
+    }
+
+    a:hover {
+      color: inherit !important;
+      opacity: 0.75;
+    }
+
+    /* ===== Layout ===== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .cv-wrapper {
+      background-color: #ffffff;
+      width: 340mm;
+      max-width: 100%;
+      min-height: 297mm;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      display: block;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .top-container {
+      display: flex;
+      width: 100%;
+    }
+
+    .full-width-content {
+      width: 100%;
+      padding: 0.2rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    .full-width-content h2 i,
+    .full-width-content h3 i {
+      margin-right: 1.0rem;
+    }
+
+    .left-col {
+      width: 30%;
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .right-col {
+      width: 70%;
+      padding: 2rem;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Left Column ===== */
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem auto;
+      display: block;
+      border: 4px solid rgba(255,255,255,0.3);
+      object-fit: cover;
+    }
+
+    .name-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .name-section h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .name-section .job-title {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .name-section .company {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .left-col h2 {
+      font-size: 1.3rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      padding-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .left-col h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .left-col h2 i {
+      margin-right: 0.5rem;
+      opacity: 0.8;
+    }
+
+    /* ===== Contact ===== */
+    .contact-info {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-info li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-info i {
+      width: 20px;
+      margin-right: 12px;
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.9;
+      transition: opacity 0.3s;
+    }
+
+    .contact-info a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* ===== Education ===== */
+    .education-section {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    .education-item {
+      margin-bottom: 1.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .education-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .education-item h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .education-item .institution {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-bottom: 0.3rem;
+    }
+
+    .education-item .period-grade {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .education-item .grade {
+      font-size: 0.8rem;
+      color: #f39c12;
+      font-weight: 600;
+    }
+
+    .education-item .description {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 0.5rem;
+      line-height: 1.3;
+    }
+
+    /* ===== Skills ===== */
+    .skills-container {
+      margin-bottom: 0.5rem;
+    }
+
+    .skills-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .skills-card {
+      background: #ffffff;
+      border: 1px solid #e0e6ed;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .skills-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-bottom: 0.4rem;
+    }
+
+    .skills-card.soft .skills-card-title {
+      border-bottom: 2px solid rgba(46, 204, 113, 0.6);
+    }
+
+    .skills-card.soft .skills-card-title i {
+      color: #27ae60;
+    }
+
+    .skills-card.hard .skills-card-title {
+      border-bottom: 2px solid rgba(52, 152, 219, 0.6);
+    }
+
+    .skills-card.hard .skills-card-title i {
+      color: #2980b9;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag-soft {
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: #2c3e50;
+    }
+
+    .tag-hard {
+      background: rgba(52, 152, 219, 0.12);
+      border: 1px solid rgba(52, 152, 219, 0.45);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: #2c3e50;
+    }
+
+    /* ===== Right Column ===== */
+    .right-col h2,
+    .full-width-content h2 {
+      font-size: 1.6rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .right-col h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .right-col h2 i,
+    .full-width-content h2 i {
+      margin-right: 0.5rem;
+      color: #3498db;
+    }
+
+    .right-col h3 {
+      font-size: 1.3rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+      padding-bottom: 0.3rem;
+      position: relative;
+    }
+
+    .right-col h3 i {
+      margin-right: 0.5rem;
+    }
+
+    .right-col a {
+      color: inherit;
+      text-decoration: underline;
+      font-style: italic;
+    }
+
+    .right-col a:hover {
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    /* ===== Professional Summary ===== */
+    .professional-summary {
+      background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #2196f3;
+      margin-bottom: 2rem;
+      text-align: justify;
+    }
+
+    /* ===== Career Timeline ===== */
+    .timeline-section {
+      background: linear-gradient(135deg, #f5f5f5 0%, #f8f9fa 100%);
+      padding: 0.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #607d8b;
+      margin-bottom: 2rem;
+    }
+
+
+    .timeline-chart {
+      position: relative;
+      height: 200px;
+      margin: 0.5rem 0;
+      background: white;
+      border-radius: 6px;
+      padding: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .timeline-bar {
+      position: relative;
+      height: 125px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      margin: 1rem 0;
+      overflow: visible;
+    }
+
+    .timeline-segment {
+      position: absolute;
+      height: 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .timeline-segment:hover {
+      transform: scale(1.05);
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    .timeline-segment.row-1 { top: 8px; z-index: 5; }
+    .timeline-segment.row-2 { top: 36px; z-index: 6; }
+    .timeline-segment.row-3 { top: 64px; z-index: 7; }
+    .timeline-segment.row-4 { top: 92px; z-index: 8; }
+    .timeline-segment.row-5 { top: 92px; z-index: 9; }
+
+    .timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Timeline segment colors */
+    .ericsson   { background: linear-gradient(135deg, #ff9800, #f57c00); }
+    .upm        { background: linear-gradient(135deg, #9c27b0, #7b1fa2); }
+    .gigigo     { background: linear-gradient(135deg, #e91e63, #c2185b); }
+    .devo       { background: linear-gradient(135deg, #3f51b5, #303f9f); }
+    .telefonica { background: linear-gradient(135deg, #2196f3, #1976d2); }
+    .teaching   { background: linear-gradient(135deg, #ff5722, #d84315); }
+    .independent{ background: linear-gradient(135deg, #4caf50, #388e3c); }
+
+    /* ===== Strategic Impact ===== */
+    .authority-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .authority-card {
+      background: #ffffff;
+      border: 1px solid #e0e6ed;
+      padding: 1.2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .authority-card:hover {
+      border-color: #3498db;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transform: translateY(-2px);
+    }
+
+    .authority-card h4 {
+      font-size: 0.95rem;
+      color: #2c3e50;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .authority-card h4 i { color: #3498db; }
+
+    .authority-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .authority-card li {
+      font-size: 0.82rem;
+      color: #546e7a;
+      margin-bottom: 0.5rem;
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.3;
+    }
+
+    .authority-card li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    .authority-card a {
+      color: #3498db;
+      text-decoration: none;
+      font-style: italic;
+    }
+
+    .authority-card a:hover { text-decoration: underline; }
+
+    .stats-bar-impact {
+      grid-column: span 2;
+      background: #2c3e50;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #3498db;
+    }
+
+    .stat-box .lab {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+    
+    /* ===== Experience Sections ===== */
+    /* Corporate - Blue */
+    .corporate-section h3                     { border-bottom: 2px solid #1976d2; padding-bottom: 0.4rem; margin-bottom: 1.2rem; }
+    .corporate-section h3 i                   { color: #1976d2; }
+    .corporate-section .company-block         { border-left: 4px solid #1976d2; }
+    .corporate-section .company-block::before { background: #1976d2; }
+    .corporate-section .position-entry        { border-left: 3px solid #42a5f5; }
+    .corporate-section .company-block h4      { color: #1976d2; }
+
+    /* Independent - Green */
+    .independent-section h3                     { border-bottom: 2px solid #388e3c; padding-bottom: 0.4rem; margin-bottom: 1.2rem; }
+    .independent-section h3 i                   { color: #388e3c; }
+    .independent-section .company-block         { border-left: 4px solid #388e3c; }
+    .independent-section .company-block::before { background: #388e3c; }
+    .independent-section .position-entry        { border-left: 3px solid #66bb6a; }
+    .independent-section .company-block h4      { color: #388e3c; }
+
+    /* Teaching - Orange */
+    .teaching-section-exp h3                     { border-bottom: 2px solid #f57c00; padding-bottom: 0.4rem; margin-bottom: 1.2rem; }
+    .teaching-section-exp h3 i                   { color: #f57c00; }
+    .teaching-section-exp .company-block         { border-left: 4px solid #f57c00; }
+    .teaching-section-exp .company-block::before { background: #f57c00; }
+    .teaching-section-exp .position-entry        { border-left: 3px solid #ffb74d; }
+    .teaching-section-exp .company-block h4      { color: #f57c00; }
+
+    /* Sports - Red */
+    .sports-section h3                     { border-bottom: 2px solid #d32f2f; padding-bottom: 0.4rem; margin-bottom: 1.2rem; }
+    .sports-section h3 i                   { color: #d32f2f; }
+    .sports-section .company-block         { border-left: 4px solid #d32f2f; }
+    .sports-section .company-block::before { background: #d32f2f; }
+    .sports-section .position-entry        { border-left: 3px solid #e57373; }
+    .sports-section .company-block h4      { color: #d32f2f; }
+
+    .sports-achievements {
+      margin-bottom: 1.5rem;
+    }
+
+    .sports-achievements h4 {
+      color: #d32f2f;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .achievement-item {
+      margin-bottom: 0.6rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .achievement-item::before {
+      content: "🏆";
+      position: absolute;
+      left: 0;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Company / Position Cards ===== */
+    .company-block {
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .company-block::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .company-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .company-block h4 {
+      font-size: 1.4rem;
+      margin: 0;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .company-period {
+      font-style: italic;
+      color: #7f8c8d;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .company-period::before {
+      content: "·";
+      margin-right: 0.8rem;
+      color: #b0bec5;
+      font-style: normal;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .company-period i {
+      margin-right: 0.3rem;
+      opacity: 0.7;
+    }
+
+    .position-entry {
+      margin-left: 0.2rem;
+      margin-bottom: 0.7rem;
+      background: #f8f9fa;
+      padding: 1rem 1rem 0.1rem;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .position-entry:hover {
+      transform: translateX(5px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .position-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .position-entry h4 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .position-period {
+      font-style: italic;
+      color: #7f8c8d;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .position-period::before {
+      content: "·";
+      margin-right: 0.8rem;
+      color: #b0bec5;
+      font-style: normal;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .position-period i {
+      margin-right: 0.3rem;
+      opacity: 0.7;
+    }
+
+    .position-entry ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .position-entry li {
+      margin-bottom: 0.4rem;
+      text-align: justify;
+    }
+
+    .duration {
+      color: #27ae60;
+      font-weight: 600;
+      font-style: normal;
+      margin-left: 0.3rem;
+    }
+
+    /* ===== Print ===== */
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+      .cv-wrapper {
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .cv-wrapper {
+        flex-direction: column;
+        width: 100%;
+        min-height: auto;
+      }
+      .left-col, .right-col {
+        width: 100%;
+      }
+      .left-col {
+        padding: 1.5rem;
+      }
+      .right-col {
+        padding: 1.5rem;
+      }
+      .company-header, .position-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .company-period, .position-period {
+        margin-top: 0.2rem;
+      }
+      .timeline-segment {
+        font-size: 0.6rem;
+      }
+      .timeline-chart {
+        height: 180px;
+      }
+      .timeline-bar {
+        height: 140px;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrapper">
+    <div class="top-container">
+    <div class="left-col">
+      <img src="./static/img/perfil_ricardo_2_202405_red.png" alt="Profile picture" class="profile-pic">
+      
+      <div class="name-section">
+        <h1>Ricardo Moya García</h1>
+        <div class="job-title">Senior AI Technical Lead & Strategy</div>
+        <div class="company">Telefónica Digital Innovation</div>
+      </div>
+
+      <h2><i class="fas fa-envelope"></i>Contact</h2>
+      <ul class="contact-info">
+        <li><i class="fas fa-phone"></i>+34 659 148 923</li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:setmoya@gmail.com">setmoya@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i>Madrid, Spain</li>
+        <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/phdricardomoya/" target="_blank">linkedin.com/in/phdricardomoya/</a></li>
+        <li><i class="fab fa-github"></i><a href="https://github.com/RicardoMoya" target="_blank">github.com/RicardoMoya</a></li>
+      </ul>
+
+      <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+      <div class="education-section">
+        <div class="education-item">
+          <h4>PhD in Computer Science &amp; Engineering</h4>
+          <div class="institution">Universidad Politécnica de Madrid</div>
+          <div class="period-grade">
+            <span>2013 - 2015</span>
+            <span class="grade">Grade: Cum Laude</span>
+          </div>
+          <div class="description">
+            Doctoral thesis focused on Machine Learning and Recommender Systems, defended with a Cum Laude distinction. The goal was to design a visual and intuitive inference model allowing users to derive recommendations from their own preferences.
+          </div>
+        </div>
+        
+        <div class="education-item">
+          <h4>MSc in Computer Science &amp; Engineering</h4>
+          <div class="institution">Universidad Politécnica de Madrid</div>
+          <div class="period-grade">
+            <span>2012 - 2013</span>
+            <span class="grade">GPA: 9.43</span>
+          </div>
+          <div class="description">
+            Research &amp; Innovation Master's degree focused on Software Engineering and Artificial Intelligence. Achieved a GPA of 9.43, with two Honours distinctions in "Neural Networks and Applications" and the Master's Thesis.
+          </div>
+        </div>
+        
+        <div class="education-item">
+          <h4>BSc in Computer Systems Engineering</h4>
+          <div class="institution">Universidad Politécnica de Madrid</div>
+          <div class="period-grade">
+            <span>2006 - 2011</span>
+            <span class="grade">GPA: 7.65</span>
+          </div>
+          <div class="description">
+            Degree obtained with a GPA of 7.65 and two Honours distinctions in Robotics and Mechatronics.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <h2><i class="fas fa-user"></i>Professional Summary</h2>
+      <div class="professional-summary">
+        <p><strong>PhD in Computer Science &amp; Technology</strong> with over <strong>15 years of experience in AI, Big Data and Innovation</strong>. Specialised in <strong>team leadership</strong> — leveraging Generative AI to drive operational efficiency — and in the design and deployment of <strong>end-to-end AI solutions</strong> under high-availability, governance and responsible AI standards.</p>
+
+        <p>Currently serving as <strong>Senior AI Technical Lead &amp; Strategy at Telefónica Innovación Digital</strong>, where I lead the design and deployment of scalable predictive AI solutions. In response to technical challenges raised by these projects, I have led innovative solutions registered as international patents on explainability (XAI) and measurement of energy efficiency and CO₂ emissions in software systems.</p>
+
+        <p>I have experience <strong>scaling high-growth technology startups</strong>. At <strong>DEVO</strong>, I led the professional services team for the Telco and Media sectors from the <strong>Seed stage through to Series B ($35M investment)</strong>, contributing to its consolidation as a Unicorn. I have also served as <strong>Strategic Advisor and Executive Board Member at Ainovis</strong>, where I worked on <strong>Product-Market Fit</strong>, functional architecture definition and the raising of <strong>680.000&euro;</strong> in funding (Pre-Seed and NEOTEC)</strong>.</p>
+
+        <p>I combine my Corporate career with <strong>teaching (+300 hours</strong> in Master's and Undergraduate programmes) and participation as a Keynote speaker at leading conferences (<strong>RootedCON, enlightED, TED Talk</strong>), and I am co-founder of the <strong>AI-Network</strong> association.</p>
+      </div>
+
+
+      <h2><i class="fas fa-rocket"></i>Strategic Impact & Authority</h2>
+        <div class="authority-grid">
+        
+        <!-- Column 1: Innovation & Product -->
+        <div class="authority-card">
+            <h4><i class="fas fa-lightbulb"></i>Innovation & IP Strategy</h4>
+            <ul>
+                <li><strong>IP & Science:</strong> Lead inventor of 2 intl. patents (<a href="https://register.epo.org/application?number=EP23382483" target="_blank">XAI</a> & <a href="https://consultas2.oepm.es/InvenesWeb/detalle?referencia=PCT/ES2024/070317" target="_blank">Energy</a>) with <strong>320+ citations</strong>.</li>
+                <li><strong>Industry Standards:</strong> Created "Kiri" methodology for AI efficiency, recognized as a case study by <a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/case-study/telefonica/" target="_blank">GSMA</a>.</li>
+                <li><strong>Builder Mindset:</strong> Founder of <a href="https://jarroba.com/" target="_blank">Jarroba.com</a> and creator of AI assets like <a href="https://github.com/RicardoMoya/KinielaGPT" target="_blank">KinielaGPT</a>.</li>
+            </ul>
+        </div>
+
+        <!-- Column 2: Business & Capital -->
+        <div class="authority-card">
+            <h4><i class="fas fa-chart-line"></i>Business & Growth</h4>
+            <ul>
+            <li><strong>Fundraising:</strong> Secured <strong>680K&euro;</strong> in private and public funding, including the competitive <strong>NEOTEC grant</strong>.</li>
+            <li><strong>Unicorn Scale-up:</strong> Strategic technical lead at <strong>Devo</strong>, managing core projects from Seed stage to Series B.</li>
+            <li><strong>Executive Board:</strong> Advisor on Product-Market Fit and functional architecture for deep-tech startup <strong>Ainovis</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Communication & Community -->
+        <div class="authority-card">
+            <h4><i class="fas fa-microphone-alt"></i>Thought Leadership</h4>
+            <ul>
+            <li><strong>Expert Speaker:</strong> +30 Keynotes at major forums like <strong>TEDx, RootedCON, enlightED, TefCom, AI Careers, </strong>...</li>
+            <li><strong>Dataset Creator:</strong> Reference datasets on Kaggle: <a href="https://www.kaggle.com/datasets/ricardomoya/football-matches-of-spanish-league" target="_blank">La Liga</a>, <a href="https://www.kaggle.com/datasets/ricardomoya/criticas-peliculas-filmaffinity-en-espaniol" target="_blank">FilmAffinity</a> and <a href="https://www.kaggle.com/datasets/ricardomoya/synthetic-simpsons-characters-dataset" target="_blank">Simpsons</a>.</li>
+            <li><strong>AI Educator:</strong> +300h of specialist training delivered in Master's and BSc programs for <strong>U-Tad</strong> and <strong>IMF</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Tech Excellence -->
+        <div class="authority-card">
+            <h4><i class="fas fa-code-branch"></i>Technical Legacy</h4>
+            <ul>
+            <li><strong>Open Source:</strong> Author of <a href="https://github.com/Telefonica/XAIoGraphs" target="_blank">XAIoGraphs</a> library for model explainability and industrial classification.</li>
+            <li><strong>AI Governance:</strong> RAI Champion leading <strong>EU AI Act</strong> operationalization and ethical standards at Telefónica.</li>
+            <li><strong>Active Builder:</strong> Prolific <a href="https://github.com/RicardoMoya" target="_blank">GitHub</a> contributor with +70 repos in AI, Big Data and industrial software.</li>
+            </ul>
+        </div>
+        </div><!-- end authority-grid -->
+
+        <!-- Power Numbers Bar -->
+        <div class="stats-bar-impact">
+            <div class="stat-box">
+            <span class="num">15+ Years</span>
+            <span class="lab">AI & Big Data Experience</span>
+            </div>
+            <div class="stat-box">
+                <span class="num">IP & Science</span>
+                <span class="lab">2 Patents | 320+ Citations</span>
+            </div>
+            <div class="stat-box">
+            <span class="num">680K&euro;</span>
+            <span class="lab">Capital Raised (NEOTEC)</span>
+            </div>
+            <div class="stat-box">
+            <span class="num">+30 Talks</span>
+            <span class="lab">Keynote Speaker</span>
+            </div>
+        </div><!-- end stats-bar-impact -->
+
+    </div><!-- end right-col -->
+    </div><!-- end top-container -->
+    <div class="full-width-content">
+      
+
+     <div class="skills-container">
+          <h2><i class="fas fa-cogs"></i>Skills</h2>
+          <div class="skills-cards">
+
+            <div class="skills-card soft">
+              <div class="skills-card-title"><i class="fas fa-users"></i>Soft Skills</div>
+              <div class="skills-tags">
+                <span class="tag-soft">Strategic Leadership</span>
+                <span class="tag-soft">Team Management</span>
+                <span class="tag-soft">Executive Mentoring</span>
+                <span class="tag-soft">AI &amp; Product Strategy</span>
+                <span class="tag-soft">Technical Advocacy</span>
+                <span class="tag-soft">Decision Making</span>
+                <span class="tag-soft">Innovation Management</span>
+                <span class="tag-soft">Adaptability</span>
+              </div>
+            </div>
+
+            <div class="skills-card hard">
+              <div class="skills-card-title"><i class="fas fa-microchip"></i>Hard Skills</div>
+              <div class="skills-tags">
+                <span class="tag-hard">Machine Learning</span>
+                <span class="tag-hard">Deep Learning</span>
+                <span class="tag-hard">Generative AI</span>
+                <span class="tag-hard">AI Governance</span>
+                <span class="tag-hard">Big Data</span>
+                <span class="tag-hard">Product Architecture</span>
+                <span class="tag-hard">Fundraising</span>
+                <span class="tag-hard">Technical Strategy</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+    <h2><i class="fas fa-briefcase"></i>Professional Experience</h2>
+
+
+      <div class="corporate-section">
+        <h3><i class="fas fa-building"></i>Corporate Experience</h3>
+        
+        <div class="company-block" data-start="2017-09-01">
+          <div class="company-header">
+            <h4>Telefónica Innovación Digital</h4>
+            <div class="company-period" data-start="2017-09-01">
+              <i class="fas fa-calendar-alt"></i>
+              Sep 2017 – Present
+            </div>
+          </div>
+
+          <div class="position-entry" data-start="2024-01-01">
+            <div class="position-header">
+              <h4>Senior AI Technical Lead &amp; Strategy</h4>
+              <div class="position-period" data-start="2024-01-01">
+                <i class="fas fa-clock"></i>
+                Jan 2024 – Present
+              </div>
+            </div>
+            <p>
+            As Senior AI Technical Lead, I lead the design and deployment of end-to-end AI-driven software within Telefónica's global strategy. 
+            My responsibility spans the entire lifecycle—from model training and inference to full-scale industrialization—ensuring direct 
+            business impact under rigorous <strong>Responsible and Sustainable AI</strong> standards.
+            </p>
+            <p><strong>Key milestones and projects:</strong></p>
+            <ul>
+                <li>
+                    <strong>Hyper-personalization:</strong> Architected a system to identify optimal purchase moments and product-customer fit. 
+                    The platform automates personalized campaigns to maximize conversion rates and <strong>Lifetime Value (LTV)</strong>, 
+                    directly driving revenue growth.
+                </li>
+                <li>
+                    <strong>Next Best Action (NBA):</strong> Developed and deployed a recommendation engine to optimize customer experience 
+                    and commercial performance. The system integrates an <strong>explainability (XAI) agent</strong> capable of justifying 
+                    proposals and generating personalized communications for the end-user.
+                </li>
+                <li>
+                    <strong>Operational Security:</strong> Led the development and production deployment of occupancy prediction software 
+                    for <em>Movistar Prosegur Alarmas</em>, leveraging <strong>contextual AI</strong> to automatically activate the alarm when the home is unoccupied.
+                </li>
+                <li>
+                    <strong>Sustainable AI (Kiri):</strong> Pioneered and <a href="https://consultas2.oepm.es/InvenesWeb/detalle?referencia=PCT/ES2024/070317" target="_blank">patented</a> the technology for measuring energy consumption and CO₂ emissions throughout the AI software lifecycle, receiving international recognition from the <a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/case-study/telefonica/" target="_blank">GSMA</a>.
+                </li>
+                <li>
+                    <strong>Governance &amp; Ethics:</strong> I serve as <strong>RAI Champion</strong> in the CDO area, ensuring and auditing that all developed products comply with the company's <strong>AI principles</strong> and the <strong>EU AI Act</strong>.
+                </li>
+            </ul>
+
+          </div>
+
+          <div class="position-entry" data-start="2017-09-01" data-end="2024-01-01">
+            <div class="position-header">
+              <h4>AI &amp; Big Data Technology Specialist</h4>
+              <div class="position-period" data-start="2017-09-01" data-end="2024-01-01">
+                <i class="fas fa-clock"></i>
+                Sep 2017 – Jan 2024
+              </div>
+            </div>
+            <p>
+                As a <strong>Technology Specialist</strong>, I managed the end-to-end lifecycle of AI solutions within <strong>Telefónica Kernel</strong> (the company's strategic digitalization platform). My role focused on the design, development, and <strong>industrialization of scalable AI-driven software</strong>, ensuring technical alignment with core business objectives.
+            </p>
+            <p><strong>Key milestones and projects:</strong></p>
+            <ul>
+                <li>
+                    <strong>Recommendation &amp; Propensity Systems:</strong> Technical leadership in E2E architectures for <strong>Next Best Action (NBA)</strong>, <em>Device Recommender</em>, and <strong>credit risk</strong> models, integrating AI into commercial operations to optimize decision-making.
+                </li>
+                <li>
+                    <strong>XAI Strategy &amp; Leadership:</strong> Identified the strategic need for model interpretability, leading to the creation of the <strong>LIDE</strong> method (<em>Local Interpretable Data Explanations</em>), currently registered as a <a href="https://register.epo.org/application?number=EP23382483" target="_blank"><strong>European patent</strong></a>. I spearheaded the implementation of this method into the <a href="https://github.com/Telefonica/XAIoGraphs" target="_blank"><strong>XAIoGraphs</strong></a> <em>open-source</em> library, focusing on explainability and <em>fairness</em> for tabular data classification.
+                </li>
+                <li>
+                    <strong>AI Governance Pioneer:</strong> Key participant since 2021 in the pilot program for operationalizing <strong>Responsible AI Principles</strong>. As <strong>RAI Champion</strong> in the CDO area, I co-designed governance and ethics methodologies ahead of the <em>EU AI Act</em> proposal, pioneering what was then an emerging field.
+                </li>
+                <li>
+                    <strong>5G Network Optimization:</strong> Awarded first place at the <a href="https://blogthinkbig.com/ai-datathon-mejorar-redes-5g" target="_blank"><strong>Telefónica AI Datathon (2022)</strong></a> for developing a Machine Learning system for automatic network cell classification, significantly improving mobile infrastructure efficiency.
+                </li>
+                <li>
+                    <strong>Project Leadership:</strong> Technical oversight of multidisciplinary teams, ensuring excellence in software quality, data interoperability, and system robustness in high-availability environments.
+                </li>
+            </ul>
+
+          </div>
+        </div>
+        <div class="company-block" data-start="2015-03-01" data-end="2017-09-01">
+          <div class="company-header">
+            <h4>DEVO</h4>
+            <div class="company-period" data-start="2015-03-01" data-end="2017-09-01">
+              <i class="fas fa-calendar-alt"></i>
+              Mar 2015 – Sep 2017
+            </div>
+          </div>
+
+          <div class="position-entry" data-start="2015-10-01" data-end="2017-09-01">
+            <div class="position-header">
+              <h4>Big Data Project Director</h4>
+            </div>
+            <p>As a key figure during Devo’s high-growth phase (former Logtrust), I led the delivery of strategic <strong>real-time Big Data projects</strong> for major accounts in the <em>Telecommunications</em> and <em>Media</em> sectors. My role transitioned from technical management to strategic project direction, directly influencing product evolution and helping establish Devo as a market leader in data analytics.</p>
+
+            <p><strong>Key milestones and responsibilities:</strong></p>
+            <ul>
+                <li>
+                    <strong>End-to-End Data Strategy:</strong> Directed the full lifecycle of large-scale data analytics projects, from designing complex ingestion architectures to developing advanced visualization models for executive-level decision-making.
+                </li>
+                <li>
+                    <strong>Product Advocacy &amp; Evolution:</strong> Served as the strategic link between enterprise client needs and the engineering team, identifying and prioritizing critical enhancements that scaled the Devo platform and increased its competitive market value.
+                </li>
+                <li>
+                    <strong>High-Performance Leadership:</strong> Managed multidisciplinary teams with a focus on technical excellence, resolving complex architectural challenges and fostering a continuous learning culture through internal technical training programs.
+                </li>
+                <li>
+                    <strong>Digital Transformation:</strong> Spearheaded initiatives to unlock value from massive datasets, successfully migrating <em>legacy</em> infrastructures into modern, high-speed real-time analytics solutions.
+                </li>
+            </ul>
+
+          </div>
+        </div>
+
+        <div class="company-block" data-start="2013-09-01" data-end="2014-09-01">
+          <div class="company-header">
+            <h4>Gigigo Group</h4>
+            <div class="company-period" data-start="2013-09-01" data-end="2014-09-01">
+              <i class="fas fa-calendar-alt"></i>
+              Sep 2013 – Sep 2014
+            </div>
+          </div>
+
+          <div class="position-entry" data-start="2013-09-01" data-end="2014-09-01">
+            <div class="position-header">
+              <h4>Recommendation Systems &amp; AI Expert</h4>
+            </div>
+            <p>As <strong>Recommendation Systems &amp; AI Expert</strong>, I developed the <strong>recommender engine</strong> for the <em>TwentyOne app</em>, personalising social media content based on <em>user behaviour</em>. I also worked on the <strong>backend development</strong> of the <em>Whatsred app</em>, applying <em>scalable architectures</em> and <em>RESTful services</em> to support real-time content delivery.</p>
+
+          </div>
+        </div>
+
+        <div class="company-block" data-start="2012-09-01" data-end="2013-08-01">
+          <div class="company-header">
+            <h4>Universidad Politécnica de Madrid</h4>
+            <div class="company-period" data-start="2012-09-01" data-end="2013-08-01">
+              <i class="fas fa-calendar-alt"></i>
+              Sep 2012 – Aug 2013
+            </div>
+          </div>
+
+          <div class="position-entry" data-start="2012-09-01" data-end="2013-08-01">
+            <div class="position-header">
+              <h4>Research Assistant</h4>
+            </div>
+            <p>As <strong>Research Assistant</strong>, I contributed to the <em>"Intelligent Systems for Social and Virtual Environments"</em> research group, focusing on the improvement of <strong>collaborative filtering-based recommender systems</strong>. My work involved applying techniques such as <em>matrix factorization</em>, <em>machine learning</em>, <em>fuzzy logic</em> and <em>natural computing</em> to enhance recommendation accuracy and system performance.</p>
+
+          </div>
+        </div>
+
+        <div class="company-block" data-start="2011-11-01" data-end="2012-08-01">
+          <div class="company-header">
+            <h4>Ericsson</h4>
+            <div class="company-period" data-start="2011-11-01" data-end="2012-08-01">
+              <i class="fas fa-calendar-alt"></i>
+              Nov 2011 – Aug 2012
+            </div>
+          </div>
+
+          <div class="position-entry" data-start="2011-11-01" data-end="2012-08-01">
+            <div class="position-header">
+              <h4>Research Engineer (Scholar)</h4>
+            </div>
+            <p>As <strong>Research Engineer</strong>, I worked in the company's <strong>innovation department</strong>, exploring <strong>M2M and IoT solutions</strong> within the context of <em>Smart Cities</em>. My main responsibilities included <strong>designing and developing prototypes</strong> and <strong>proof of concepts (PoCs)</strong> for emerging technologies, contributing to the validation of <em>innovative use cases</em> for connected devices and urban infrastructure.</p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="independent-section">
+        <h3><i class="fas fa-user-tie"></i>Independent Professional Experience</h3>
+
+        <div class="company-block" data-start="2024-01-01" data-end="2026-01-01">
+          <div class="company-header">
+            <h4>Ainovis</h4>
+            <div class="company-period" data-start="2024-01-01" data-end="2026-01-01">
+              <i class="fas fa-calendar-alt"></i>
+              Jan 2024 – Jan 2026
+            </div>
+          </div>
+          <div class="position-entry" data-start="2024-01-01" data-end="2026-01-01">
+            <div class="position-header">
+              <h4>Strategic Advisor &amp; Executive Team Member</h4>
+            </div>
+            <p>As a member of the executive team, I acted as a <strong>strategic mentor to the founding team</strong>. My work focused on advising on the search for <strong>Product-Market Fit</strong> and the <strong>Go-To-Market</strong> strategy, transforming the initial technical vision into scalable commercial products, such as AI-assisted radiology report generation and synthetic medical image creation. <strong>I designed the functional architecture of Ainovis One</strong>, trained the team in product development methodologies, and organized the company's operational structure, professionalizing internal processes to ensure a solid execution of the corporate roadmap and the organic growth of the startup. Additionally, I participated in the process of raising <strong>680.000&euro;</strong> in funding during the <strong>pre-seed</strong> round and in securing the <strong>NEOTEC</strong> grant.</p>
+          </div>
+        </div>
+
+        <div class="company-block" data-start="2019-01-01" data-end="2024-01-01">
+          <div class="company-header">
+            <h4>AI-Network</h4>
+            <div class="company-period" data-start="2019-01-01" data-end="2024-01-01">
+              <i class="fas fa-calendar-alt"></i>
+              Jan 2019 – Jan 2024
+            </div>
+          </div>
+          <div class="position-entry" data-start="2019-01-01" data-end="2024-01-01">
+            <div class="position-header">
+              <h4>Co-founder &amp; Executive Team Member</h4>
+            </div>
+            <p>As <strong>Co-founder and Executive Board Member of AI-Network</strong>, I have been instrumental in driving the <strong>early adoption of Artificial Intelligence</strong> across both industry and society, collaborating on <em>high-impact projects</em> with leading professionals and academics. I lead the <strong>AI-Education</strong> pillar and have served as a speaker at numerous <strong>keynote conferences</strong>, <strong>executive roundtables</strong>, and a <strong>TEDx Talk</strong>, advocating for the <em>practical application</em> and <em>public understanding</em> of AI.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="teaching-section-exp">
+        <h3><i class="fas fa-chalkboard-teacher"></i>Teaching Experience</h3>
+        
+        <div class="company-block" data-start="2018-04-01" data-end="2023-07-01">
+          <div class="company-header">
+            <h4>U-Tad</h4>
+            <div class="company-period" data-start="2018-04-01" data-end="2023-07-01">
+              <i class="fas fa-calendar-alt"></i>
+              Apr 2018 – Jul 2023
+            </div>
+          </div>
+          <div class="position-entry" data-start="2018-04-01" data-end="2023-07-01">
+            <div class="position-header">
+              <h4>External Lecturer – Master's &amp; Degree Programmes</h4>
+            </div>
+            <p>As an external lecturer, I delivered over <strong>220 hours of specialist training</strong> focused on the practical application of artificial intelligence in professional settings.</p>
+            <ul>
+              <li><strong>BSc in Software Engineering &amp; Mathematics:</strong> Responsible for the <strong>"Machine Learning II"</strong> subject. I delivered advanced training in supervised and unsupervised learning (<em>scikit-learn, XGBoost, LightGBM, Optuna</em>), <em>Deep Learning</em> with <em>TensorFlow</em>, reinforcement learning (<em>Gym, Keras-RL, Stable Baselines</em>), recommender systems, NLP (<em>spaCy, Gensim</em>) and <strong>Large Language Models (LLMs)</strong>.</li>
+              <li><strong>Master's in Data Science &amp; Big Data:</strong> I delivered over <strong>165 hours</strong> covering critical modules:
+                <ul>
+                  <li><strong>ML &amp; Deep Learning:</strong> Supervised and unsupervised learning techniques and neural network architectures (<em>MLP, CNN, RNN, GANs, Autoencoders</em>) with <em>scikit-learn</em> and <em>TensorFlow</em>.</li>
+                  <li><strong>Natural Language Processing (NLP):</strong> Text normalisation, classification, sentiment analysis and topic modelling with <em>NLTK, spaCy, Gensim</em> and <em>scikit-learn</em>, also introducing <strong>foundational models and LLMs</strong>.</li>
+                  <li><strong>Recommender Systems:</strong> Collaborative filtering, content-based filtering, demographic filtering and hybrid methods.</li>
+                  <li><strong>Reinforcement Learning:</strong> <em>Q-Learning, SARSA</em> and <em>Deep Q-Learning</em> algorithms.</li>
+                  <li><strong>Introduction to Data Analysis:</strong> Exploratory data analysis (<em>Pandas, Seaborn</em>) and programming in Python and R.</li>
+                </ul>
+              </li>
+              <li><strong>Master's Thesis (TFM) Supervision:</strong> Mentoring of projects focused on the professional applicability of AI and scientific rigour.</li>
+              <li>All educational materials and labs developed are published on my <a href="https://github.com/RicardoMoya" target="_blank"><strong>GitHub</strong></a> account.</li>
+            </ul>
+
+          </div>
+        </div>
+
+        <div class="company-block" data-start="2020-05-01" data-end="2022-02-01">
+          <div class="company-header">
+            <h4>IMF Business School</h4>
+            <div class="company-period" data-start="2020-05-01" data-end="2022-02-01">
+              <i class="fas fa-calendar-alt"></i>
+              May 2020 – Feb 2022
+            </div>
+          </div>
+          <div class="position-entry" data-start="2020-05-01" data-end="2022-02-01">
+            <div class="position-header">
+              <h4>External Lecturer – Master's Programme</h4>
+            </div>
+            <p>As a lecturer on the <strong>Master's in Data Science and Business Analytics for Professionals</strong>, I delivered over <strong>100 hours of specialist training</strong> focused on the strategic application of artificial intelligence in business.</p>
+            <ul>
+              <li><strong>Artificial Intelligence for Business:</strong> Responsible for designing and delivering content on AI fundamentals, expert systems, <em>machine learning</em>, combinatorial optimisation, reinforcement learning, NLP and recommender systems.</li>
+              <li><strong>Analytics Applications in the Telco &amp; Media Sector:</strong> Specialisation in the application of AI and advanced analytics to optimise strategic KPIs, reduce operational costs and drive business growth.</li>
+              <li><strong>Outreach:</strong> Collaboration as an expert in national media outlets such as <strong>El Español</strong> and <strong>ABC</strong>, as well as appearances on <strong>Negocios TV</strong> and various radio programmes specialising in the impact of technology on the business landscape.</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="sports-section">
+        <h3><i class="fas fa-running"></i>Sports Professional Experience</h3>
+        
+        <div class="company-block" data-start="2006-01-01" data-end="2011-10-01">
+          <div class="company-header">
+            <h4>Diablillos de Rivas Triathlon Club</h4>
+            <div class="company-period" data-start="2006-01-01" data-end="2011-10-01">
+              <i class="fas fa-calendar-alt"></i>
+              Jan 2006 – Oct 2011
+            </div>
+          </div>
+          <div class="position-entry" data-start="2006-01-01" data-end="2011-10-01">
+            
+            <p>For over <strong>5 years</strong> I dedicated myself to <strong>Triathlon on a semi-professional basis</strong> (combining it with my studies) at the <em>"Diablillos de Rivas"</em> Triathlon Club.</p>
+            
+            <div class="sports-achievements">
+              <h4>Notable Achievements</h4>
+              <br>
+              
+              <div class="achievement-item">
+                  <strong>1st Spanish Triathlon Championship 2006</strong> – Age Group 20-24 (Pulpí, Almería)
+              </div>
+              
+              <div class="achievement-item">
+                  <strong>1st Spanish Long Distance Triathlon Championship 2008</strong> – U23 (Elche, Alicante)
+              </div>
+              
+              <div class="achievement-item">
+                  <strong>1st National Club League 2009</strong> – PRO (Pulpí, Almería)
+              </div>
+              
+              <div class="achievement-item">
+                  <strong>1st Spanish Duathlon Championship by Regions 2007</strong> – U23 (Torre del Mar, Málaga)
+              </div>
+              
+              <div class="achievement-item">
+                <strong>1st Madrid Triathlon Championship</strong> (2006, 2008) – U23
+              </div>
+              
+              <div class="achievement-item">
+                <strong>1st Madrid Duathlon Championship 2008</strong> – U23
+              </div>
+              
+              <div class="achievement-item">
+                <strong>1st Palmaces Triathlon 2008</strong> – PRO (Guadalajara)
+              </div>
+              
+              <div class="achievement-item">
+                <strong>1st San Silvestre Vallecana</strong> (2004, 2005) – U23
+              </div>
+              
+              <div class="achievement-item">
+                <strong>3rd Guadalajara Half Ironman Triathlon 2009</strong> – PRO
+              </div>
+              
+              <div class="achievement-item">
+                <strong>17th Spanish PRO Triathlon Championship 2010</strong> (Pulpí, Almería)
+              </div>
+              
+              <div class="achievement-item">
+                <strong>17th Spanish PRO Duathlon Championship 2010</strong> (Gijón)
+              </div>
+            </div>
+            
+              <h4>Statistics</h4>
+              <br>
+              <ul>
+                <li>Participation in <strong>over 250 races</strong> since 2001</li>
+                <li>Over <strong>150 podium finishes</strong> since 2001 across multiple disciplines: <em>Triathlon, Duathlon, Athletics, Cycling, MTB, Swimming</em></li>
+              </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const now = new Date();
+      const items = document.querySelectorAll('[data-start]');
+      
+      items.forEach(item => {
+        const start = new Date(item.dataset.start);
+        const end = item.dataset.end ? new Date(item.dataset.end) : now;
+        let totalMonths = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        
+        if (end.getDate() < start.getDate()) {
+          totalMonths--;
+        }
+        
+        if (totalMonths < 0) totalMonths = 0;
+
+        const years = Math.floor(totalMonths / 12);
+        const months = totalMonths % 12;
+        let duration = '';
+        
+        if (years > 0) {
+          duration += years + (years === 1 ? ' year' : ' years');
+        }
+        if (months > 0) {
+          if (duration) duration += ' ';
+          duration += months + (months === 1 ? ' month' : ' months');
+        }
+        
+        if (duration) {
+          const span = document.createElement('span');
+          span.className = 'duration';
+          span.textContent = ` (${duration})`;
+          
+          const target = item.querySelector('.company-period, .position-period');
+          if (target) {
+            target.appendChild(span);
+          }
+        }
+      });
+    });
+
+    // Smooth scrolling for internal navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
